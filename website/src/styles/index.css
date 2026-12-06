@@ -1,3 +1,30 @@
+/* === Strudel Theme Utility Classes === */
+.bg-background {
+  background-color: var(--background, #222) !important;
+}
+.text-gray-50 {
+  color: #f9fafb !important;
+}
+.btn-strudel {
+  background: linear-gradient(90deg, #2dd4bf 0%, #6366f1 100%);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5em 1.2em;
+  font-weight: bold;
+  box-shadow: 0 2px 8px #0002;
+  transition: background 0.2s;
+}
+.btn-strudel:hover {
+  background: linear-gradient(90deg, #6366f1 0%, #2dd4bf 100%);
+}
+.editor-strudel {
+  background: #18181b !important;
+  color: #f9fafb !important;
+  border-radius: 8px;
+  font-family: 'Fira Mono', 'Consolas', monospace;
+  padding: 1em;
+}
 /* Hide the Astro Dev Toolbar */
 astro-dev-toolbar {
   display: none !important;

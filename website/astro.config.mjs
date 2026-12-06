@@ -142,8 +142,24 @@ export default defineConfig({
   vite: {
     plugins: [bundleAudioWorkletPlugin()],
     ssr: {
-      // Example: Force a broken package to skip SSR processing, if needed
-      // external: ['fraction.js'], // https://github.com/infusion/Fraction.js/issues/51
+      // Prevent Vite/Rollup from trying to bundle Node built-ins and server-only
+      // packages for server entrypoints. These should be left external so the
+      // server runtime can require them directly.
+      external: [
+        'fs',
+        'path',
+        'os',
+        'child_process',
+        'net',
+        'tls',
+        'dns',
+        'http',
+        'https',
+        'zlib',
+        'stream',
+        'util',
+        'dotenv'
+      ],
     },
   },
 });
